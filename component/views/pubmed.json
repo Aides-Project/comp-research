@@ -36,6 +36,10 @@
     },
     {
       "type": "text",
+      "text": "@l10n:view.pubmed.description"
+    },
+    {
+      "type": "text",
       "text": "@l10n:pubmed.help"
     },
     {
