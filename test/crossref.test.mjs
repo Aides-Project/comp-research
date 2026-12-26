@@ -28,3 +28,19 @@ test('One public record, no abstracts, directional updates and no implied negati
   assert(!items.items.required.includes('retracted'))
   assert.deepEqual(status.enum, ['ok', 'partial', 'empty', 'rateLimited', 'unavailable'])
 })
+
+test('Only an explicit lookup sends a DOI and exposes a comparison line', async () => {
+  const {default: view} = await import('../component/views/crossref.json', {with: {type:'json'}})
+  assert.deepEqual(view.dataSources, [])
+  assert.equal(view.actions.length, 1)
+  assert.equal(view.actions[0].operation, connector.operations[0].id)
+  assert.deepEqual(view.actions[0].input, {doi:'$state.doi'})
+  for (const kind of ['search', 'button']) {
+    assert.equal(view.layout.find(node => node.type === kind).action, view.actions[0].id)
+  }
+  const row = view.layout.find(node => node.itemsKey === 'items')
+  for (const field of ['record', 'citation', 'url', 'retracted', 'updatedBy', 'updates']) {
+    assert(row.fields.includes(field))
+    assert.equal(row.columns[field].label, '@l10n:crossref.' + field)
+  }
+})
