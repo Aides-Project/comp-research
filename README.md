@@ -4,19 +4,19 @@
 
 ## Overview
 
-Find papers and trace citations across OpenAlex, Crossref and PubMed. Review source identifiers, publication dates and corrections before copying a reference. Each provider works independently.
+Find papers and trace citations with OpenAlex. Check identifiers, publication dates and corrections with Crossref. PubMed is unavailable pending operator registration and contact configuration.
 
 ## Features
 
 - **Papers & citations** looks up a DOI, searches a topic, author or year, and finds works citing a paper. Author search offers up to five candidates with OpenAlex IDs and available ORCIDs. New papers shows up to three recent works for a subscribed topic.
 - **Check a DOI** uses Crossref to compare a title, journal, authors, publication date and notices. “Notices about this work” may report a retraction. “Works updated by this notice” points in the other direction.
-- **PubMed search** resolves a query to PMIDs, reads a batch of bibliographic summaries and links to original records. Review abstracts and copyright on PubMed.
+- **PubMed · Off by default** is unavailable. After operator registration and setup, it resolves a query to PMIDs, reads a batch of bibliographic summaries and links to original records. Review abstracts and copyright on PubMed.
 - **Saved searches** keeps your expressions, filters and notes in an independent workspace dataset. **Compare records** runs locally and groups only matching normalized DOIs. It preserves each source ID and differing fields, flags retractions and suggests similar titles for manual review.
 
 ## Getting started
 
 1. Enable Research in the desired Area and select the sources you want. Start with anonymous OpenAlex or Crossref. Give Research desk an independent dataset to keep searches. To use the Skill, select the intended connector and allow the current local model request.
-2. For an optional keyed search, connect your own key only in Aides Accounts. Select OpenAlex with the local scope `works.read` or NCBI with `pubmed.read`. Do not paste keys into searches, forms or Chat. Credentials are never shared between sources.
+2. For an optional keyed search, connect your own key only in Aides Accounts. Select OpenAlex with the local scope `works.read` or, only after operator approval, NCBI with `pubmed.read`. Do not paste keys into searches, forms or Chat. Credentials are never shared between sources.
 3. Choose **Papers**, **DOI** or **Citing papers**. For a name, choose **Look up an author**, verify the person and copy their A identifier into the form. For DOI lookup clear all other filters. Use a year or an inclusive date interval, then select anonymous or keyed search explicitly.
 4. To follow a topic, set **Subscribed topic** on the OpenAlex connector and add **New papers**. Its visible widget sends an anonymous keyword search. Check its last retrieval time before relying on a displayed result. Clear the topic to stop requests. To reuse a saved expression, copy it to the indicated source.
 5. Copy a citation directly or paste up to eight allowed comparison records into **Compare records**, one complete JSON line each, within 7,500 characters. Review the values and copy the RIS draft to a text file. Author strings stay in notes to avoid guessing surname boundaries. Resolve conflicting fields at the source. A missing retraction flag is inconclusive.
@@ -25,7 +25,7 @@ Find papers and trace citations across OpenAlex, Crossref and PubMed. Review sou
 
 **Recent citations.** Ask “Which five papers cited DOI 10.1038/nature12373 in the past month? Include links and explain why each matches.” Confirm the date window. The host resolves the DOI, filters citing works and orders them by publication date. OpenAlex indexing and update times are separate. A page contains at most five works. For more, start an explicit keyed search, then reuse its exact next cursor and filters. Changing filters starts a new search.
 
-**Check before saving.** Verify the DOI in Crossref. For PubMed try `sleep[Title] AND 2025[dp]`. Reuse the same query with the next offset for a further five results. Narrow searches exceeding 10,000 matches. For an unambiguous, unretracted candidate with DOI and title, copy the metadata draft to an enabled Zotero conversation. Review names, select a library and collection, check the DOI for duplicates and approve the change there. Research has no Zotero write authority. If Zotero is unavailable, retain a local citation draft.
+**Check before saving.** Verify the DOI in Crossref. Only once PubMed is enabled, try `sleep[Title] AND 2025[dp]`. Reuse the same query with the next offset for a further five results. Narrow searches exceeding 10,000 matches. For an unambiguous, unretracted candidate with DOI and title, copy the metadata draft to an enabled Zotero conversation. Review names, select a library and collection, check the DOI for duplicates and approve the change there. Research has no Zotero write authority. If Zotero is unavailable, retain a local citation draft.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ Revoke Area grants, unlink the account and rotate keys at [OpenAlex](https://ope
 
 ## Development
 
-Use Node.js 24.12 or later with [the pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Set AIDES_COMPONENT_CLI to that checkout’s absolute cli/index.mts path. For previews set AIDES_DESKTOP to an isolated debug executable.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. For previews set AIDES_DESKTOP to an isolated debug executable.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
