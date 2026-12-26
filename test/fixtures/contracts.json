@@ -1,0 +1,113 @@
+[
+  {
+    "connector": "openalex",
+    "operation": "works",
+    "caller": "view",
+    "input": {
+      "query": "Sample"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "asOf": "2026-01-01T00:00:00Z",
+      "coverage": [
+        {
+          "status": "ok",
+          "source": "OpenAlex",
+          "fetched": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "id": "W123",
+          "provider": "OpenAlex",
+          "title": "Sample",
+          "url": "https://openalex.org/W123",
+          "retracted": true
+        }
+      ]
+    }
+  },
+  {
+    "connector": "openalex",
+    "operation": "works",
+    "caller": "agent",
+    "input": {
+      "mode": "cites",
+      "doi": "10.1234/paper",
+      "since": "2026-01-01"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "works",
+    "caller": "view",
+    "input": {
+      "query": "abc",
+      "cursor": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "authors",
+    "caller": "view",
+    "input": {
+      "query": "Doe"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "authors",
+    "caller": "widget",
+    "input": {
+      "query": "Doe"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "cursor",
+    "caller": "agent",
+    "input": {
+      "mode": "search",
+      "year": "2025",
+      "cursor": "A0="
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "cursor",
+    "caller": "agent",
+    "input": {
+      "api_key": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "latest",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "latest",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "latest",
+    "caller": "widget",
+    "input": {
+      "query": "wrong"
+    },
+    "expect": "deny"
+  }
+]

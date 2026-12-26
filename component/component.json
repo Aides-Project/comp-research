@@ -1,16 +1,63 @@
 {
   "schemaVersion": 1,
   "id": "research",
-  "name": "research",
+  "name": "Research",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Find papers and trace citations across OpenAlex, Crossref and PubMed.",
   "license": "MIT",
+  "keywords": [
+    "DOI",
+    "citation",
+    "OpenAlex",
+    "论文",
+    "引用",
+    "文献"
+  ],
+  "connectors": [
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "entry": "connector/openalex.json"
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "research",
+      "name": "Find papers and trace citations",
+      "entry": "skills/research/SKILL.md",
+      "optionalRequires": [
+        "connector:openalex"
+      ],
+      "aliases": [
+        "检索论文",
+        "查找引用",
+        "核对文献"
+      ],
+      "examples": [
+        "Find five papers citing this DOI last month.",
+        "这篇论文最近一个月被哪些文章引用？"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "openalex",
+      "name": "Papers & citations",
+      "entry": "views/openalex.json",
+      "requires": [
+        "connector:openalex"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "latest",
+      "name": "New papers",
+      "entry": "widgets/latest.json",
+      "requires": [
+        "connector:openalex"
+      ]
     }
   ]
 }

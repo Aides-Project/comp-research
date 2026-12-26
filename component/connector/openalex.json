@@ -1,0 +1,769 @@
+{
+  "configuration": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "topic": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 180,
+        "title": "@l10n:topic",
+        "description": "@l10n:topic.help"
+      }
+    },
+    "required": []
+  },
+  "connections": [
+    {
+      "id": "openalex",
+      "origin": "https://api.openalex.org"
+    }
+  ],
+  "operations": [
+    {
+      "id": "works",
+      "name": "Search without a key",
+      "aliases": [
+        "匿名检索"
+      ],
+      "description": "Search OpenAlex by topic, author ID and year or publication dates. For lookup or cites, supply a DOI. First five results.",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "search",
+              "lookup",
+              "cites"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 180
+          },
+          "year": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "since": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "until": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "doi": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "fetched": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "cited": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "status",
+                "fetched",
+                "source"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "retracted": {
+                  "type": "boolean"
+                },
+                "provider": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 12
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "authors": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "doi": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "indexed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "citation": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2800
+                },
+                "record": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "provider"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "coverage",
+          "items"
+        ]
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "openalex"
+        }
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Read a page with my OpenAlex key",
+      "aliases": [
+        "用我的 OpenAlex 密钥读取一页"
+      ],
+      "description": "Explicit keyed OpenAlex read. Omit cursor initially, retain identical filters and the exact returned cursor to continue.",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "search",
+              "lookup",
+              "cites"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 180
+          },
+          "year": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "since": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "until": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "doi": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "fetched": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "cited": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "status",
+                "fetched",
+                "source"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "retracted": {
+                  "type": "boolean"
+                },
+                "provider": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 12
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "authors": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "doi": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "indexed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "citation": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2800
+                },
+                "record": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "provider"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "coverage",
+          "items"
+        ]
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "connection": "openalex",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "openalex"
+        }
+      }
+    },
+    {
+      "id": "authors",
+      "name": "Look up an author",
+      "aliases": [
+        "查找作者"
+      ],
+      "description": "Resolve a name to candidate OpenAlex author IDs. Confirm the right person before use.",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "fetched": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "cited": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "status",
+                "fetched",
+                "source"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "orcid": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "name"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "coverage",
+          "items"
+        ]
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "openalex"
+        }
+      }
+    },
+    {
+      "id": "latest",
+      "name": "Show newest works for this topic",
+      "aliases": [
+        "查看订阅主题的新作"
+      ],
+      "description": "Display up to three works published by today for the saved topic.",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "fetched": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "cited": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "status",
+                "fetched",
+                "source"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "retracted": {
+                  "type": "boolean"
+                },
+                "provider": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 12
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "provider"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "coverage",
+          "items"
+        ]
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "openalex"
+        }
+      }
+    }
+  ]
+}
