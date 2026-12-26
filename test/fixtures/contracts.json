@@ -387,5 +387,203 @@
         }
       ]
     }
+  },
+  {
+    "connector": "desk",
+    "operation": "compare",
+    "input": {
+      "lines": "{\"id\":\"W123\",\"provider\":\"OpenAlex\",\"title\":\"Sample\",\"url\":\"https://openalex.org/W123\",\"retracted\":true}"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "compare",
+    "input": {
+      "lines": "{\"id\":\"W123\",\"provider\":\"OpenAlex\",\"title\":\"Sample\",\"url\":\"https://openalex.org/W123\",\"retracted\":true}"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "compare",
+    "input": {
+      "lines": "{\"id\":\"W123\",\"provider\":\"OpenAlex\",\"title\":\"Sample\",\"url\":\"https://openalex.org/W123\",\"retracted\":true}"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "saved",
+    "input": {
+      "limit": 20,
+      "sort": "query",
+      "offset": 0
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "saved",
+    "input": {
+      "limit": 20,
+      "sort": "query",
+      "offset": 0
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "saved",
+    "input": {
+      "limit": 20,
+      "sort": "query",
+      "offset": 0
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "save",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026"
+        }
+      ]
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "save",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026"
+        }
+      ]
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "save",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026"
+        }
+      ]
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "edit",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026",
+          "version": 1
+        }
+      ]
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "edit",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026",
+          "version": 1
+        }
+      ]
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "edit",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026",
+          "version": 1
+        }
+      ]
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "remove",
+    "input": {
+      "revision": 2,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "remove",
+    "input": {
+      "revision": 2,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "remove",
+    "input": {
+      "revision": 2,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2
+    },
+    "caller": "widget",
+    "expect": "deny"
   }
 ]

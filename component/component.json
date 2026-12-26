@@ -29,6 +29,11 @@
       "id": "pubmed",
       "name": "PubMed",
       "entry": "connector/pubmed.json"
+    },
+    {
+      "id": "desk",
+      "name": "Research desk",
+      "entry": "connector/desk.json"
     }
   ],
   "skills": [
@@ -75,6 +80,22 @@
       "entry": "views/pubmed.json",
       "requires": [
         "connector:pubmed"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "Compare records",
+      "entry": "views/compare.json",
+      "requires": [
+        "connector:desk"
+      ]
+    },
+    {
+      "id": "saved",
+      "name": "Saved searches",
+      "entry": "views/saved.json",
+      "requires": [
+        "connector:desk"
       ]
     }
   ],

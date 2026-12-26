@@ -37,3 +37,20 @@ test('Skill distinguishes citation direction and coverage and defers writes',()=
   const skill=file(manifest.skills[0].entry)
   for (const phrase of ['mode=cites','citation relationship','partial','retractions','approval','Zotero','https://www.ncbi.nlm.nih.gov/home/about/policies/']) assert.ok(skill.includes(phrase),phrase)
 })
+
+test('Saved searches belong to one local dataset and use both revision and observed version',()=>{
+  const {operations,datasets}=load('connector/desk.json')
+  assert.deepEqual(datasets[0].collections.map(entry=>entry.id),['queries'])
+  for(const op of operations){
+    assert.deepEqual(op.availability,['view'])
+    assert.equal(op.effects.includes('outbound'),false)
+    if(op.id==='compare') assert.deepEqual(op.execution.reads,[])
+    else assert.equal(op.execution.slot,'desk')
+  }
+  const [save,edit,remove]=load('views/saved.json').actions.map(x=>x.input)
+  assert.equal(save.records[0].id,'$new.id')
+  assert.equal(edit.records[0].version,'$row.version')
+  assert.equal(remove.id,'$row.id')
+  assert.equal(remove.version,'$row.version')
+  for (const input of [save,edit,remove]) assert.equal(input.revision,'$data.saved.revision')
+})

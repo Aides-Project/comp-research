@@ -1,0 +1,515 @@
+{
+  "operations": [
+    {
+      "id": "compare",
+      "name": "Compare and prepare RIS",
+      "aliases": [
+        "比较并生成 RIS"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lines": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 7500
+          }
+        },
+        "required": [
+          "lines"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sources": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                },
+                "doi": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                },
+                "values": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                },
+                "conflicts": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                },
+                "retracted": {
+                  "type": "boolean"
+                },
+                "similar": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                },
+                "ris": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "sources",
+                "values",
+                "ris"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/compare.js",
+        "reads": []
+      }
+    },
+    {
+      "id": "saved",
+      "name": "List searches",
+      "aliases": [
+        "列出检索收藏"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "query"
+            ]
+          }
+        },
+        "required": [
+          "limit",
+          "offset",
+          "sort"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "OpenAlex",
+                    "Crossref",
+                    "PubMed"
+                  ]
+                },
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 160
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "provider",
+                "query",
+                "notes",
+                "version"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "revision",
+          "partial"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "desk",
+        "collection": "queries"
+      }
+    },
+    {
+      "id": "save",
+      "name": "Save search",
+      "aliases": [
+        "收藏检索"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "OpenAlex",
+                    "Crossref",
+                    "PubMed"
+                  ]
+                },
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "id",
+                "provider",
+                "query",
+                "notes"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "records",
+          "revision"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "changed",
+          "revision"
+        ]
+      },
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "desk",
+        "collection": "queries"
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Update search",
+      "aliases": [
+        "修改收藏"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "OpenAlex",
+                    "Crossref",
+                    "PubMed"
+                  ]
+                },
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 160
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "provider",
+                "query",
+                "notes",
+                "version"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "records",
+          "revision"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "changed",
+          "revision"
+        ]
+      },
+      "effects": [
+        "update"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "desk",
+        "collection": "queries"
+      }
+    },
+    {
+      "id": "remove",
+      "name": "Remove search",
+      "aliases": [
+        "移除收藏"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "revision",
+          "id",
+          "version"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "changed",
+          "revision"
+        ]
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "delete",
+        "slot": "desk",
+        "collection": "queries"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "id": "desk",
+      "name": "Saved searches",
+      "version": 1,
+      "collections": [
+        {
+          "id": "queries",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "OpenAlex",
+                  "Crossref",
+                  "PubMed"
+                ]
+              },
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "id",
+              "provider",
+              "query",
+              "notes"
+            ]
+          },
+          "unique": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ]
+}

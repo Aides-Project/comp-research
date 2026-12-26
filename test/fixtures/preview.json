@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "status": "partial",
+    "asOf": "2026-01-03T10:20:30Z",
+    "coverage": [{"source":"OpenAlex","status":"partial","total":8,"fetched":"2026-01-03T10:20:30Z"}],
+    "items": [
+      {"id":"W1","provider":"OpenAlex","title":"Marine ecology in winter","published":"2025-12-23","retracted":false,"url":"https://openalex.org/W1"},
+      {"id":"W2","provider":"OpenAlex","title":"海洋观测与生态系统中的季节变化","published":"2025-11-21","retracted":true,"url":"https://openalex.org/W2"}
+    ]
+  },
+  "saved": {
+    "revision":1,
+    "total":1,
+    "partial":false,
+    "items":[{"id":"00000000-0000-4000-8000-000000000001","version":1,"query":"Marine ecology","provider":"OpenAlex","notes":"2026"}]
+  }
+}

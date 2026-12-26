@@ -76,6 +76,21 @@
       ]
     },
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "compare",
+          "title": "@l10n:view.compare.name"
+        },
+        {
+          "type": "navigation",
+          "target": "saved",
+          "title": "@l10n:view.saved.name"
+        }
+      ]
+    },
+    {
       "type": "segmented",
       "id": "mode",
       "title": "@l10n:mode",
