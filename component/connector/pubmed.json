@@ -12,7 +12,7 @@
       "aliases": [
         "匿名检索 PubMed"
       ],
-      "description": "Look up PubMed bibliographic metadata by topic, fielded query or PMID. For the next five results, reuse the query with the next offset. No abstracts. Check rights and retractions on PubMed.",
+      "description": "Off by default. Both modes require the server operator to configure an NCBI-registered project contact. A personal key alone cannot enable access. Stop on contactRequired. Look up PubMed bibliographic metadata by topic, fielded query or PMID. For the next five results, reuse the query with the next offset. No abstracts. Check rights and retractions on PubMed.",
       "input": {
         "type": "object",
         "properties": {
@@ -177,7 +177,7 @@
       "aliases": [
         "使用已绑定的 NCBI 密钥检索 PubMed"
       ],
-      "description": "Look up PubMed bibliographic metadata by topic, fielded query or PMID. For the next five results, reuse the query with the next offset. No abstracts. Check rights and retractions on PubMed.",
+      "description": "Off by default. Both modes require the server operator to configure an NCBI-registered project contact. A personal key alone cannot enable access. Stop on contactRequired. Look up PubMed bibliographic metadata by topic, fielded query or PMID. For the next five results, reuse the query with the next offset. No abstracts. Check rights and retractions on PubMed.",
       "connection": "pubmed",
       "input": {
         "type": "object",

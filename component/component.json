@@ -4,7 +4,7 @@
   "name": "Research",
   "version": "1.0.0",
   "minAidesVersion": "0.8.3",
-  "description": "Find papers and trace citations across OpenAlex, Crossref and PubMed.",
+  "description": "Find papers and trace citations in OpenAlex, check DOIs in Crossref and compare records locally.",
   "license": "MIT",
   "keywords": [
     "DOI",
@@ -27,8 +27,9 @@
     },
     {
       "id": "pubmed",
-      "name": "PubMed",
-      "entry": "connector/pubmed.json"
+      "name": "PubMed · Off by default",
+      "entry": "connector/pubmed.json",
+      "description": "PubMed is off by default. Both search modes require the server operator to register AidesResearch and a project email with NCBI and configure that email on the server. A personal key alone cannot enable access."
     },
     {
       "id": "desk",
@@ -76,11 +77,12 @@
     },
     {
       "id": "pubmed",
-      "name": "PubMed search",
+      "name": "PubMed · Off by default",
       "entry": "views/pubmed.json",
       "requires": [
         "connector:pubmed"
-      ]
+      ],
+      "description": "PubMed is off by default. Both search modes require the server operator to register AidesResearch and a project email with NCBI and configure that email on the server. A personal key alone cannot enable access."
     },
     {
       "id": "compare",
