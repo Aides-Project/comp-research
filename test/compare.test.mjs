@@ -32,3 +32,10 @@ test('Reject RIS line injection, forged provider, mismatched Crossref ID, copied
  assert.throws(()=>compare(...Array(9).fill(pm)))
  assert.throws(()=>main({lines:'{'}))
 })
+
+test('An unambiguous DOI produces only a reviewed metadata draft, with no destination or write authority',()=>{
+ const [result]=compare({...open,authors:'Smith, A. and Doe, B.'})
+ assert.deepEqual(JSON.parse(result.candidate),{doi:'10.5555/test',title:open.title,date:open.published})
+ for(const rows of [[pm],[cr],[open,{...cr,retracted:false}],[{...open,title:'Truncated…'}]]) assert.equal(compare(...rows)[0].candidate,undefined)
+ assert.throws(()=>compare({...open,doi:'10.5555/../bad'}))
+})

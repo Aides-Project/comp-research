@@ -11,6 +11,7 @@ function main(input) {
     if (value === undefined || value === "") return ""
     const normalized = value.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,"").toLowerCase()
     if (!/^10\.\d{4,9}\/[a-z0-9._;():+/-]{1,240}$/.test(normalized)) reject()
+    if (normalized.split("/").some(part=>["", ".", ".."].includes(part))) reject()
     return normalized
   }
   function read(line) {
@@ -66,6 +67,7 @@ function main(input) {
   const items = groups.map(group=>{
     const rows = group.rows
     const result = {sources:rows.map(r=>r.provider+" · "+r.id).join("\n")}
+    const candidate = {doi:group.doi}
     if (group.doi) result.doi = group.doi
     const conflicts = []
     const ris = ["TY  - GEN"]
@@ -74,6 +76,12 @@ function main(input) {
       const variants = new Set(rows.map(r=>r[key]).filter(v=>v!==undefined && v!==""))
       if (variants.size > 1) conflicts.push(key)
       if (variants.size === 1 && tags[key]) ris.push(tags[key]+"  - "+[...variants][0])
+      if (variants.size === 1 && tags[key]) {
+        const value = [...variants][0]
+        if (!value.endsWith("…") && value.length <= ({title:2048,journal:512,published:80})[key]) {
+          candidate[key === "published" ? "date" : key] = value
+        }
+      }
       // Names arrive as a single display string. Splitting on commas would
       // fabricate authors; preserve as a note for manual verification.
       if (key==="authors" && variants.size===1) ris.push("N1  - Authors: "+[...variants][0])
@@ -86,6 +94,11 @@ function main(input) {
     if (conflicts.length) {
       result.conflicts = conflicts.join(", ")
       ris.push("N1  - Verify conflicting fields: "+result.conflicts)
+    }
+    // No target, author, action, resource or grant travels with the draft.
+    // A user chooses a destination in Zotero and confirms a duplicate check.
+    if (candidate.doi && candidate.title && !result.retracted && !conflicts.length) {
+      result.candidate = JSON.stringify(candidate)
     }
     for (const row of rows) ris.push("UR  - "+row.url)
     result.ris = ris.join("\n")+"\nER  -"
