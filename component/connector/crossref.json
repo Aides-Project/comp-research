@@ -17,12 +17,21 @@
     },
     "output": {
       "type": "object",
-      "required": ["items", "status", "fetched"],
+      "required": ["items", "summary"],
       "additionalProperties": false,
       "properties": {
-        "status": {"type": "string", "enum": ["ok", "partial", "empty", "rateLimited", "unavailable"]},
-        "fetched": {"type": "string", "format": "date-time"},
-        "retryAfter": {"type": "integer", "minimum": 0},
+        "summary": {
+          "type": "array", "minItems": 1, "maxItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["status", "fetched"],
+            "properties": {
+              "status": {"type": "string", "enum": ["ok", "partial", "empty", "rateLimited", "unavailable"]},
+              "fetched": {"type": "string", "format": "date-time"},
+              "retryAfter": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
         "items": {
           "type": "array", "minItems": 0, "maxItems": 1,
           "items": {

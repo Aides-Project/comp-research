@@ -14,7 +14,7 @@
     {"type": "search", "id": "doi", "title": "@l10n:crossref.doi", "required": true, "action": "verifydoi"},
     {"type": "button", "title": "@l10n:op.verifydoi", "action": "verifydoi"},
     {
-      "type": "result", "action": "verifydoi",
+      "type": "result", "action": "verifydoi", "itemsKey": "summary",
       "fields": ["status", "fetched", "retryAfter"],
       "columns": {
         "status": {"label": "@l10n:crossref.status"},

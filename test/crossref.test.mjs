@@ -17,7 +17,8 @@ test('Crossref sends one DOI only on the reviewed public read route', () => {
 
 test('One public record, no abstracts, directional updates and no implied negative retraction status', () => {
   const {output} = connector.operations[0]
-  const {items, status} = output.properties
+  const {items, summary} = output.properties
+  const {status} = summary.items.properties
   assert.equal(items.maxItems, 1)
   assert.equal(output.additionalProperties, false)
   assert.equal(items.items.additionalProperties, false)
