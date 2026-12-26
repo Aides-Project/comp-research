@@ -1,0 +1,73 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.latest.name",
+  "accessibility": "@l10n:widget.latest.name",
+  "emptyState": "@l10n:empty.latest",
+  "errorState": "@l10n:error.latest",
+  "state": {},
+  "actions": [],
+  "dataSources": [
+    {
+      "id": "latest",
+      "operation": "latest",
+      "name": "@l10n:action.latest",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "source": "latest",
+      "fields": [
+        "status"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "latest",
+      "fields": [
+        "asOf"
+      ],
+      "columns": {
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        }
+      }
+    },
+    {
+      "type": "list",
+      "source": "latest",
+      "fields": [
+        "title",
+        "published",
+        "retracted",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "published": {
+          "label": "@l10n:field.published"
+        },
+        "retracted": {
+          "label": "@l10n:field.retracted"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:latest.tip"
+    }
+  ],
+  "target": "openalex"
+}

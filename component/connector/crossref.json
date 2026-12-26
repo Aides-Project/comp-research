@@ -1,0 +1,62 @@
+{
+  "operations": [{
+    "id": "verifydoi",
+    "name": "Check a DOI in Crossref",
+    "description": "Look up one DOI and its update notices in Crossref. Missing retraction data is inconclusive. Only public bibliographic metadata is returned.",
+    "execution": {
+      "adapter": "host", "version": 1, "capability": "service",
+      "action": "read", "profile": {"id": "crossref"}
+    },
+    "effects": ["read", "outbound"],
+    "availability": ["view", "agent"],
+    "input": {
+      "type": "object",
+      "properties": {"doi": {"type": "string", "minLength": 9, "maxLength": 256}},
+      "required": ["doi"],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "required": ["items", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "array", "minItems": 1, "maxItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["status", "fetched"],
+            "properties": {
+              "status": {"type": "string", "enum": ["ok", "partial", "empty", "rateLimited", "unavailable"]},
+              "fetched": {"type": "string", "format": "date-time"},
+              "retryAfter": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "items": {
+          "type": "array", "minItems": 0, "maxItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "doi", "provider", "url", "citation"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "doi": {"type": "string"},
+              "provider": {"type": "string", "enum": ["Crossref"]},
+              "url": {"type": "string"},
+              "title": {"type": "string"},
+              "authors": {"type": "string"},
+              "journal": {"type": "string"},
+              "published": {"type": "string"},
+              "updated": {"type": "string"},
+              "updatedBy": {"type": "string"},
+              "updates": {"type": "string"},
+              "retracted": {"type": "boolean"},
+              "citation": {"type": "string"},
+              "record": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }]
+}

@@ -1,0 +1,215 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.saved.name",
+  "accessibility": "@l10n:view.saved.name",
+  "emptyState": "@l10n:empty.saved",
+  "errorState": "@l10n:error.saved",
+  "state": {
+    "provider": "OpenAlex",
+    "query": "",
+    "notes": "",
+    "editprovider": "OpenAlex",
+    "editquery": "",
+    "editnotes": "",
+    "offset": 0
+  },
+  "actions": [
+    {
+      "id": "save",
+      "operation": "save",
+      "name": "@l10n:action.save",
+      "input": {
+        "revision": "$data.saved.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "provider": "$state.provider",
+            "query": "$state.query",
+            "notes": "$state.notes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "edit",
+      "name": "@l10n:action.edit",
+      "input": {
+        "revision": "$data.saved.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "provider": "$state.editprovider",
+            "query": "$state.editquery",
+            "notes": "$state.editnotes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove",
+      "operation": "remove",
+      "name": "@l10n:action.remove",
+      "input": {
+        "revision": "$data.saved.revision",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "saved",
+      "operation": "saved",
+      "name": "@l10n:action.saved",
+      "input": {
+        "limit": 20,
+        "sort": "query",
+        "offset": "$state.offset"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:saved.tip"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:action.save",
+      "children": [
+        {
+          "type": "picker",
+          "title": "@l10n:field.provider",
+          "id": "provider",
+          "options": [
+            "OpenAlex",
+            "Crossref",
+            "PubMed"
+          ],
+          "optionLabels": [
+            "@l10n:connector.openalex.name",
+            "@l10n:connector.crossref.name",
+            "@l10n:connector.pubmed.name"
+          ],
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.query",
+          "id": "query",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:field.notes",
+          "id": "notes"
+        },
+        {
+          "type": "button",
+          "action": "save",
+          "title": "@l10n:action.save"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "offset",
+      "title": "@l10n:input.offset",
+      "integer": true,
+      "required": true
+    },
+    {
+      "type": "stat",
+      "title": "@l10n:field.total",
+      "source": "saved",
+      "fields": [
+        "total"
+      ]
+    },
+    {
+      "type": "list",
+      "title": "@l10n:action.saved",
+      "source": "saved",
+      "fields": [
+        "provider",
+        "query",
+        "notes"
+      ],
+      "columns": {
+        "provider": {
+          "label": "@l10n:field.provider"
+        },
+        "query": {
+          "label": "@l10n:field.query",
+          "format": "lines"
+        },
+        "notes": {
+          "label": "@l10n:field.notes"
+        }
+      },
+      "children": [
+        {
+          "type": "picker",
+          "title": "@l10n:field.provider",
+          "id": "editprovider",
+          "options": [
+            "OpenAlex",
+            "Crossref",
+            "PubMed"
+          ],
+          "optionLabels": [
+            "@l10n:connector.openalex.name",
+            "@l10n:connector.crossref.name",
+            "@l10n:connector.pubmed.name"
+          ],
+          "required": true,
+          "initialField": "provider"
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.query",
+          "id": "editquery",
+          "required": true,
+          "initialField": "query"
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:field.notes",
+          "id": "editnotes",
+          "initialField": "notes"
+        },
+        {
+          "type": "button",
+          "action": "edit",
+          "title": "@l10n:action.edit"
+        },
+        {
+          "type": "button",
+          "action": "remove",
+          "title": "@l10n:action.remove"
+        }
+      ]
+    },
+    {
+      "type": "navigation",
+      "target": "openalex",
+      "title": "@l10n:view.openalex.name"
+    },
+    {
+      "type": "navigation",
+      "target": "crossref",
+      "title": "@l10n:view.crossref.name"
+    },
+    {
+      "type": "navigation",
+      "target": "pubmed",
+      "title": "@l10n:view.pubmed.name"
+    }
+  ]
+}

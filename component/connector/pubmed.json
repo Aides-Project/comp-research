@@ -1,0 +1,341 @@
+{
+  "connections": [
+    {
+      "id": "pubmed",
+      "origin": "https://eutils.ncbi.nlm.nih.gov"
+    }
+  ],
+  "operations": [
+    {
+      "id": "pmids",
+      "name": "Search public PubMed",
+      "aliases": [
+        "匿名检索 PubMed"
+      ],
+      "description": "Look up PubMed bibliographic metadata by topic, fielded query or PMID. For the next five results, reuse the query with the next offset. No abstracts. Check rights and retractions on PubMed.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "contactRequired",
+              "rateLimited",
+              "unavailable"
+            ]
+          },
+          "total": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4
+          },
+          "missing": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "fetched": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "papers": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "PubMed"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "authors": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "doi": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "retracted": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "citation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2560
+                },
+                "record": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "article": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "id",
+                "provider",
+                "url",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "pubmed"
+        }
+      }
+    },
+    {
+      "id": "keyedpmids",
+      "name": "Search PubMed with selected NCBI key",
+      "aliases": [
+        "使用已绑定的 NCBI 密钥检索 PubMed"
+      ],
+      "description": "Look up PubMed bibliographic metadata by topic, fielded query or PMID. For the next five results, reuse the query with the next offset. No abstracts. Check rights and retractions on PubMed.",
+      "connection": "pubmed",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "contactRequired",
+              "rateLimited",
+              "unavailable"
+            ]
+          },
+          "total": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4
+          },
+          "missing": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "fetched": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "papers": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "PubMed"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "authors": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "doi": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "journal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "retracted": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "citation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2560
+                },
+                "record": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "article": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "id",
+                "provider",
+                "url",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "pubmed"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.crossref.name",
+  "accessibility": "@l10n:crossref.help",
+  "emptyState": "@l10n:crossref.empty",
+  "errorState": "@l10n:crossref.error",
+  "dataSources": [],
+  "actions": [
+    {"id": "verifydoi", "name": "@l10n:op.verifydoi", "operation": "verifydoi", "input": {"doi": "$state.doi"}}
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.crossref.name"},
+    {"type": "text", "text": "@l10n:crossref.help"},
+    {"type": "search", "id": "doi", "title": "@l10n:crossref.doi", "required": true, "action": "verifydoi"},
+    {"type": "button", "title": "@l10n:op.verifydoi", "action": "verifydoi"},
+    {
+      "type": "result", "action": "verifydoi", "itemsKey": "summary",
+      "fields": ["status", "fetched", "retryAfter"],
+      "columns": {
+        "status": {"label": "@l10n:crossref.status"},
+        "fetched": {"label": "@l10n:crossref.fetched", "format": "dateTime", "timeZone": "local"},
+        "retryAfter": {"label": "@l10n:crossref.retryAfter"}
+      }
+    },
+    {
+      "type": "result", "action": "verifydoi", "itemsKey": "items",
+      "fields": ["title", "retracted", "updatedBy", "updates", "authors", "journal", "published", "doi", "url", "updated", "citation", "record"],
+      "columns": {
+        "title": {"label": "@l10n:crossref.title"},
+        "retracted": {"label": "@l10n:crossref.retracted"},
+        "updatedBy": {"label": "@l10n:crossref.updatedBy"},
+        "updates": {"label": "@l10n:crossref.updates"},
+        "authors": {"label": "@l10n:crossref.authors"},
+        "journal": {"label": "@l10n:crossref.journal"},
+        "published": {"label": "@l10n:crossref.published"},
+        "doi": {"label": "@l10n:crossref.doi"},
+        "url": {"label": "@l10n:crossref.url"},
+        "updated": {"label": "@l10n:crossref.updated"},
+        "citation": {"label": "@l10n:crossref.citation"},
+        "record": {"label": "@l10n:crossref.record"}
+      }
+    },
+    {"type": "text", "text": "@l10n:crossref.caution"},
+    {"type": "text", "text": "@l10n:crossref.coverage"}
+  ]
+}
