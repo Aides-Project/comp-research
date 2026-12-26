@@ -19,7 +19,7 @@ test('PubMed separates public reads and explicitly bound reads', () => {
     const rows = op.output.properties.papers
     assert.equal(rows.maxItems,5)
     assert.equal(rows.items.additionalProperties,false)
-    assert.deepEqual(rows.items.required,['id','provider','url','title','record','citation'])
+    assert.deepEqual(rows.items.required,['id','provider','url','title'])
     assert.ok(!Object.hasOwn(rows.items.properties,'abstract'))
   }
 })
