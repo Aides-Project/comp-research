@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "research",
+  "name": "Research",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Find papers and trace citations across OpenAlex, Crossref and PubMed.",
+  "license": "MIT",
+  "keywords": [
+    "DOI",
+    "citation",
+    "OpenAlex",
+    "论文",
+    "引用",
+    "文献"
+  ],
+  "connectors": [
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "entry": "connector/openalex.json"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "entry": "connector/crossref.json"
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed",
+      "entry": "connector/pubmed.json"
+    },
+    {
+      "id": "desk",
+      "name": "Research desk",
+      "entry": "connector/desk.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "research",
+      "name": "Find papers and trace citations",
+      "entry": "skills/research/SKILL.md",
+      "optionalRequires": [
+        "connector:openalex",
+        "connector:crossref",
+        "connector:pubmed"
+      ],
+      "aliases": [
+        "检索论文",
+        "查找引用",
+        "核对文献"
+      ],
+      "examples": [
+        "Find five papers citing this DOI last month.",
+        "这篇论文最近一个月被哪些文章引用？"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "openalex",
+      "name": "Papers & citations",
+      "entry": "views/openalex.json",
+      "requires": [
+        "connector:openalex"
+      ]
+    },
+    {
+      "id": "crossref",
+      "name": "Check a DOI",
+      "entry": "views/crossref.json",
+      "requires": [
+        "connector:crossref"
+      ]
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed search",
+      "entry": "views/pubmed.json",
+      "requires": [
+        "connector:pubmed"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "Compare records",
+      "entry": "views/compare.json",
+      "requires": [
+        "connector:desk"
+      ]
+    },
+    {
+      "id": "saved",
+      "name": "Saved searches",
+      "entry": "views/saved.json",
+      "requires": [
+        "connector:desk"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "latest",
+      "name": "New papers",
+      "entry": "widgets/latest.json",
+      "requires": [
+        "connector:openalex"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.compare.name",
+  "accessibility": "@l10n:view.compare.name",
+  "emptyState": "@l10n:empty.compare",
+  "errorState": "@l10n:error.compare",
+  "state": {
+    "lines": ""
+  },
+  "actions": [
+    {
+      "id": "compare",
+      "operation": "compare",
+      "name": "@l10n:action.compare",
+      "input": {
+        "lines": "$state.lines"
+      }
+    }
+  ],
+  "dataSources": [],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:compare.help"
+    },
+    {
+      "type": "multiline",
+      "id": "lines",
+      "title": "@l10n:input.lines",
+      "required": true
+    },
+    {
+      "type": "button",
+      "action": "compare",
+      "title": "@l10n:action.compare"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:review.ris"
+    },
+    {
+      "type": "result",
+      "action": "compare",
+      "itemsKey": "items",
+      "fields": [
+        "sources",
+        "doi",
+        "values",
+        "conflicts",
+        "retracted",
+        "similar",
+        "ris",
+        "candidate"
+      ],
+      "columns": {
+        "sources": {
+          "label": "@l10n:field.sources"
+        },
+        "doi": {
+          "label": "@l10n:field.doi"
+        },
+        "values": {
+          "label": "@l10n:field.values",
+          "format": "lines"
+        },
+        "conflicts": {
+          "label": "@l10n:field.conflicts"
+        },
+        "retracted": {
+          "label": "@l10n:field.retracted"
+        },
+        "similar": {
+          "label": "@l10n:field.similar"
+        },
+        "ris": {
+          "label": "@l10n:field.ris",
+          "format": "lines"
+        },
+        "candidate": {
+          "label": "@l10n:field.candidate",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "navigation",
+      "target": "openalex",
+      "title": "@l10n:view.openalex.name"
+    },
+    {
+      "type": "navigation",
+      "target": "crossref",
+      "title": "@l10n:view.crossref.name"
+    },
+    {
+      "type": "navigation",
+      "target": "pubmed",
+      "title": "@l10n:view.pubmed.name"
+    }
+  ]
+}
