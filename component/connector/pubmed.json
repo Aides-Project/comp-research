@@ -66,7 +66,7 @@
             "minLength": 1,
             "maxLength": 32
           },
-          "items": {
+          "papers": {
             "type": "array",
             "maxItems": 5,
             "items": {
@@ -151,7 +151,7 @@
         },
         "required": [
           "status",
-          "items"
+          "papers"
         ],
         "additionalProperties": false
       },
@@ -234,7 +234,7 @@
             "minLength": 1,
             "maxLength": 32
           },
-          "items": {
+          "papers": {
             "type": "array",
             "maxItems": 5,
             "items": {
@@ -319,7 +319,7 @@
         },
         "required": [
           "status",
-          "items"
+          "papers"
         ],
         "additionalProperties": false
       },
