@@ -61,6 +61,21 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "crossref",
+          "title": "@l10n:view.crossref.name"
+        },
+        {
+          "type": "navigation",
+          "target": "pubmed",
+          "title": "@l10n:view.pubmed.name"
+        }
+      ]
+    },
+    {
       "type": "segmented",
       "id": "mode",
       "title": "@l10n:mode",

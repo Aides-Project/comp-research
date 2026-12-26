@@ -19,6 +19,16 @@
       "id": "openalex",
       "name": "OpenAlex",
       "entry": "connector/openalex.json"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "entry": "connector/crossref.json"
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed",
+      "entry": "connector/pubmed.json"
     }
   ],
   "skills": [
@@ -27,7 +37,9 @@
       "name": "Find papers and trace citations",
       "entry": "skills/research/SKILL.md",
       "optionalRequires": [
-        "connector:openalex"
+        "connector:openalex",
+        "connector:crossref",
+        "connector:pubmed"
       ],
       "aliases": [
         "检索论文",
@@ -47,6 +59,22 @@
       "entry": "views/openalex.json",
       "requires": [
         "connector:openalex"
+      ]
+    },
+    {
+      "id": "crossref",
+      "name": "Check a DOI",
+      "entry": "views/crossref.json",
+      "requires": [
+        "connector:crossref"
+      ]
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed search",
+      "entry": "views/pubmed.json",
+      "requires": [
+        "connector:pubmed"
       ]
     }
   ],
