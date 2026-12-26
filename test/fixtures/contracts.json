@@ -1,0 +1,589 @@
+[
+  {
+    "connector": "openalex",
+    "operation": "works",
+    "caller": "view",
+    "input": {
+      "query": "Sample"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "asOf": "2026-01-01T00:00:00Z",
+      "coverage": [
+        {
+          "status": "ok",
+          "source": "OpenAlex",
+          "fetched": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "id": "W123",
+          "provider": "OpenAlex",
+          "title": "Sample",
+          "url": "https://openalex.org/W123",
+          "retracted": true
+        }
+      ]
+    }
+  },
+  {
+    "connector": "openalex",
+    "operation": "works",
+    "caller": "agent",
+    "input": {
+      "mode": "cites",
+      "doi": "10.1234/paper",
+      "since": "2026-01-01"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "works",
+    "caller": "view",
+    "input": {
+      "query": "abc",
+      "cursor": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "authors",
+    "caller": "view",
+    "input": {
+      "query": "Doe"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "authors",
+    "caller": "widget",
+    "input": {
+      "query": "Doe"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "cursor",
+    "caller": "agent",
+    "input": {
+      "mode": "search",
+      "year": "2025",
+      "cursor": "A0="
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "cursor",
+    "caller": "agent",
+    "input": {
+      "api_key": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "latest",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "openalex",
+    "operation": "latest",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "openalex",
+    "operation": "latest",
+    "caller": "widget",
+    "input": {
+      "query": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "crossref",
+    "operation": "verifydoi",
+    "caller": "view",
+    "input": {
+      "doi": "10.5555/TEST"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "provider": "Crossref",
+          "id": "10.5555/test",
+          "doi": "10.5555/test",
+          "url": "https://doi.org/10.5555/test",
+          "title": "Sample",
+          "citation": "Sample. https://doi.org/10.5555/test",
+          "updatedBy": "retraction · 10.5555/update",
+          "retracted": true
+        }
+      ],
+      "summary": [
+        {
+          "status": "partial",
+          "fetched": "2026-01-01T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "crossref",
+    "operation": "verifydoi",
+    "caller": "agent",
+    "input": {
+      "doi": "https://doi.org/10.5555/missing"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "summary": [
+        {
+          "status": "empty",
+          "fetched": "2026-01-01T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "crossref",
+    "operation": "verifydoi",
+    "caller": "view",
+    "input": {
+      "doi": "10.5555/missing",
+      "mailto": "user@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "crossref",
+    "operation": "verifydoi",
+    "caller": "view",
+    "input": {
+      "doi": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "crossref",
+    "operation": "verifydoi",
+    "caller": "widget",
+    "input": {
+      "doi": "10.5555/work"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "crossref",
+    "operation": "verifydoi",
+    "caller": "agent",
+    "input": {
+      "doi": "10.5555/work"
+    },
+    "output": {
+      "items": [],
+      "abstract": "forbidden",
+      "summary": [
+        {
+          "status": "empty",
+          "fetched": "2026-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "pmids",
+    "caller": "view",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "total": "1",
+      "fetched": "2026-12-26T01:00:00Z",
+      "papers": [
+        {
+          "id": "42",
+          "provider": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42/",
+          "title": "Example",
+          "record": "{\"id\":\"42\",\"provider\":\"PubMed\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/42/\",\"title\":\"Example\"}",
+          "citation": "Example. PMID 42."
+        }
+      ]
+    }
+  },
+  {
+    "connector": "pubmed",
+    "operation": "pmids",
+    "caller": "agent",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "contactRequired",
+      "papers": []
+    }
+  },
+  {
+    "connector": "pubmed",
+    "operation": "pmids",
+    "caller": "widget",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "pmids",
+    "caller": "view",
+    "input": {
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "pmids",
+    "caller": "view",
+    "input": {
+      "query": "Example",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "pmids",
+    "caller": "view",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "papers": [
+        {
+          "id": "42",
+          "provider": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42/",
+          "title": "Example",
+          "record": "{\"id\":\"42\",\"provider\":\"PubMed\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/42/\",\"title\":\"Example\"}",
+          "citation": "Example. PMID 42.",
+          "abstract": "unreviewed"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "pubmed",
+    "operation": "keyedpmids",
+    "caller": "view",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "total": "1",
+      "fetched": "2026-12-26T01:00:00Z",
+      "papers": [
+        {
+          "id": "42",
+          "provider": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42/",
+          "title": "Example",
+          "record": "{\"id\":\"42\",\"provider\":\"PubMed\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/42/\",\"title\":\"Example\"}",
+          "citation": "Example. PMID 42."
+        }
+      ]
+    }
+  },
+  {
+    "connector": "pubmed",
+    "operation": "keyedpmids",
+    "caller": "agent",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "contactRequired",
+      "papers": []
+    }
+  },
+  {
+    "connector": "pubmed",
+    "operation": "keyedpmids",
+    "caller": "widget",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "keyedpmids",
+    "caller": "view",
+    "input": {
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "keyedpmids",
+    "caller": "view",
+    "input": {
+      "query": "Example",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pubmed",
+    "operation": "keyedpmids",
+    "caller": "view",
+    "input": {
+      "query": "Example[Title]",
+      "offset": "0"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "papers": [
+        {
+          "id": "42",
+          "provider": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42/",
+          "title": "Example",
+          "record": "{\"id\":\"42\",\"provider\":\"PubMed\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/42/\",\"title\":\"Example\"}",
+          "citation": "Example. PMID 42.",
+          "abstract": "unreviewed"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "desk",
+    "operation": "compare",
+    "input": {
+      "lines": "{\"id\":\"W123\",\"provider\":\"OpenAlex\",\"title\":\"Sample\",\"url\":\"https://openalex.org/W123\",\"retracted\":true}"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "compare",
+    "input": {
+      "lines": "{\"id\":\"W123\",\"provider\":\"OpenAlex\",\"title\":\"Sample\",\"url\":\"https://openalex.org/W123\",\"retracted\":true}"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "compare",
+    "input": {
+      "lines": "{\"id\":\"W123\",\"provider\":\"OpenAlex\",\"title\":\"Sample\",\"url\":\"https://openalex.org/W123\",\"retracted\":true}"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "saved",
+    "input": {
+      "limit": 20,
+      "sort": "query",
+      "offset": 0
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "saved",
+    "input": {
+      "limit": 20,
+      "sort": "query",
+      "offset": 0
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "saved",
+    "input": {
+      "limit": 20,
+      "sort": "query",
+      "offset": 0
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "save",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026"
+        }
+      ]
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "save",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026"
+        }
+      ]
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "save",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026"
+        }
+      ]
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "edit",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026",
+          "version": 1
+        }
+      ]
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "edit",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026",
+          "version": 1
+        }
+      ]
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "edit",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "provider": "OpenAlex",
+          "query": "ecology",
+          "notes": "year 2026",
+          "version": 1
+        }
+      ]
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "remove",
+    "input": {
+      "revision": 2,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "desk",
+    "operation": "remove",
+    "input": {
+      "revision": 2,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "desk",
+    "operation": "remove",
+    "input": {
+      "revision": 2,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2
+    },
+    "caller": "widget",
+    "expect": "deny"
+  }
+]

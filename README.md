@@ -1,82 +1,71 @@
-# Writing
+# Research for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Find papers and trace citations with OpenAlex. Check identifiers, publication dates and corrections with Crossref. PubMed is unavailable pending operator registration and contact configuration.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- **Papers & citations** looks up a DOI, searches a topic, author or year, and finds works citing a paper. Author search offers up to five candidates with OpenAlex IDs and available ORCIDs. New papers shows up to three recent works for a subscribed topic.
+- **Check a DOI** uses Crossref to compare a title, journal, authors, publication date and notices. “Notices about this work” may report a retraction. “Works updated by this notice” points in the other direction.
+- **PubMed · Off by default** is unavailable. After operator registration and setup, it resolves a query to PMIDs, reads a batch of bibliographic summaries and links to original records. Review abstracts and copyright on PubMed.
+- **Saved searches** keeps your expressions, filters and notes in an independent workspace dataset. **Compare records** runs locally and groups only matching normalized DOIs. It preserves each source ID and differing fields, flags retractions and suggests similar titles for manual review.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. Enable Research in the desired Area and select the sources you want. Start with anonymous OpenAlex or Crossref. Give Research desk an independent dataset to keep searches. To use the Skill, select the intended connector and allow the current local model request.
+2. For an optional keyed search, connect your own key only in Aides Accounts. Select OpenAlex with the local scope `works.read` or, only after operator approval, NCBI with `pubmed.read`. Do not paste keys into searches, forms or Chat. Credentials are never shared between sources.
+3. Choose **Papers**, **DOI** or **Citing papers**. For a name, choose **Look up an author**, verify the person and copy their A identifier into the form. For DOI lookup clear all other filters. Use a year or an inclusive date interval, then select anonymous or keyed search explicitly.
+4. To follow a topic, set **Subscribed topic** on the OpenAlex connector and add **New papers**. Its visible widget sends an anonymous keyword search. Check its last retrieval time before relying on a displayed result. Clear the topic to stop requests. To reuse a saved expression, copy it to the indicated source.
+5. Copy a citation directly or paste up to eight allowed comparison records into **Compare records**, one complete JSON line each, within 7,500 characters. Review the values and copy the RIS draft to a text file. Author strings stay in notes to avoid guessing surname boundaries. Resolve conflicting fields at the source. A missing retraction flag is inconclusive.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+**Recent citations.** Ask “Which five papers cited DOI 10.1038/nature12373 in the past month? Include links and explain why each matches.” Confirm the date window. The host resolves the DOI, filters citing works and orders them by publication date. OpenAlex indexing and update times are separate. A page contains at most five works. For more, start an explicit keyed search, then reuse its exact next cursor and filters. Changing filters starts a new search.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+**Check before saving.** Verify the DOI in Crossref. Only once PubMed is enabled, try `sleep[Title] AND 2025[dp]`. Reuse the same query with the next offset for a further five results. Narrow searches exceeding 10,000 matches. For an unambiguous, unretracted candidate with DOI and title, copy the metadata draft to an enabled Zotero conversation. Review names, select a library and collection, check the DOI for duplicates and approve the change there. Research has no Zotero write authority. If Zotero is unavailable, retain a local citation draft.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with native presentation 4, host service v1 and ecosystemServices v2 on both endpoints. Public availability requires an approved catalog entry. Remote searches require network access.
+
+[OpenAlex authentication](https://help.openalex.org/api/authentication/) describes the shared anonymous allowance, personal keys and optional paid capacity. The keyed cursor uses your own budget. [Crossref public access](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) requires no account. A host can supply its approved project address in AIDES_RESEARCH_CONTACT. This client accepts a restricted set of common ASCII DOI suffixes. Use the provider site if an identifier is unsupported.
+
+Both [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) modes require the operator to register AidesResearch and a monitored project mailbox with NCBI and set AIDES_PUBMED_CONTACT on the server. Until then, contactRequired prevents outbound requests. NCBI offers no warranty or endorsement. Medical information is educational. Authors or publishers can retain rights to abstracts and articles. Check [NCBI policies and disclaimers](https://www.ncbi.nlm.nih.gov/home/about/policies/) before reuse.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+Search terms, DOI, author IDs and date filters go to the chosen provider. Keep personal information out of requests. Titles, links and notices are untrusted data. Remote operations are read-only. Only an explicitly approved local model turn can receive allowed metadata. Cloud models, automatic indexing, embeddings and background synchronization are disabled. The comparison tool has no network, model or storage access. Only approved changes to your own saved queries write to the dataset.
+
+Partial, timeout, unavailable or rateLimited results cannot establish absence. Check missing IDs and retry intervals. Keep the original query and cursor on interruption. A blank result means no match in this source and page only. On denial, check the selected operation and grant. Do not switch credentials to bypass a refusal.
+
+Revoke Area grants, unlink the account and rotate keys at [OpenAlex](https://openalex.org/settings/api) or [NCBI](https://www.ncbi.nlm.nih.gov/account/). Before removal, copy any expressions you need. Removing the component does not delete independent dataset records or modify provider originals. Rebind the existing dataset on reinstallation. On version conflicts, reload before editing and compare drafts. Keep the working installation if an upgrade fails.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. For previews set AIDES_DESKTOP to an isolated debug executable.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/research-1.0.0.zip dist/research-1.0.0.zip.sha256
+node "$AIDES_COMPONENT_CLI" preview component widgets/latest.json normal test/fixtures/preview.json en
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+Repeat previews for every page in English and zh-Hans, including empty, error and denied states. Preview is offline. Verify from the ZIP on an isolated host, exercise revocation and removal and verify dataset retention. Run the AidesServer EcoN03 tests with synthetic requests. Only component/ belongs in the archive. Publication requires separate approval.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md). Provide synthetic regression cases and document access changes in the [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE). Retain the copyright and permission notice. Check source rights separately.

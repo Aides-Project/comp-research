@@ -1,0 +1,451 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.openalex.name",
+  "accessibility": "@l10n:view.openalex.name",
+  "emptyState": "@l10n:empty.openalex",
+  "errorState": "@l10n:error.openalex",
+  "state": {
+    "mode": "search",
+    "query": "",
+    "year": "",
+    "author": "",
+    "since": "",
+    "until": "",
+    "doi": "",
+    "authorname": "",
+    "cursor": ""
+  },
+  "actions": [
+    {
+      "id": "authors",
+      "operation": "authors",
+      "name": "@l10n:action.authors",
+      "input": {
+        "query": "$state.authorname"
+      }
+    },
+    {
+      "id": "works",
+      "operation": "works",
+      "name": "@l10n:action.works",
+      "input": {
+        "mode": "$state.mode",
+        "query": "$state.query",
+        "year": "$state.year",
+        "author": "$state.author",
+        "since": "$state.since",
+        "until": "$state.until",
+        "doi": "$state.doi"
+      }
+    },
+    {
+      "id": "cursor",
+      "operation": "cursor",
+      "name": "@l10n:action.cursor",
+      "input": {
+        "mode": "$state.mode",
+        "query": "$state.query",
+        "year": "$state.year",
+        "author": "$state.author",
+        "since": "$state.since",
+        "until": "$state.until",
+        "doi": "$state.doi",
+        "cursor": "$state.cursor"
+      }
+    }
+  ],
+  "dataSources": [],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "crossref",
+          "title": "@l10n:view.crossref.name"
+        },
+        {
+          "type": "navigation",
+          "target": "pubmed",
+          "title": "@l10n:view.pubmed.name"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "compare",
+          "title": "@l10n:view.compare.name"
+        },
+        {
+          "type": "navigation",
+          "target": "saved",
+          "title": "@l10n:view.saved.name"
+        }
+      ]
+    },
+    {
+      "type": "segmented",
+      "id": "mode",
+      "title": "@l10n:mode",
+      "options": [
+        "search",
+        "lookup",
+        "cites"
+      ],
+      "optionLabels": [
+        "@l10n:search",
+        "@l10n:lookup",
+        "@l10n:cites"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help"
+    },
+    {
+      "type": "input",
+      "id": "doi",
+      "title": "@l10n:input.doi"
+    },
+    {
+      "type": "input",
+      "id": "query",
+      "title": "@l10n:input.query"
+    },
+    {
+      "type": "input",
+      "id": "author",
+      "title": "@l10n:input.author"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:action.authors",
+      "children": [
+        {
+          "type": "input",
+          "id": "authorname",
+          "title": "@l10n:input.authorname"
+        },
+        {
+          "type": "button",
+          "action": "authors",
+          "title": "@l10n:action.authors"
+        },
+        {
+          "type": "result",
+          "action": "authors",
+          "itemsKey": "coverage",
+          "fields": [
+            "status",
+            "fetched",
+            "source",
+            "total",
+            "cited",
+            "next",
+            "retryAfter"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "fetched": {
+              "label": "@l10n:field.fetched"
+            },
+            "source": {
+              "label": "@l10n:field.source"
+            },
+            "total": {
+              "label": "@l10n:field.total"
+            },
+            "cited": {
+              "label": "@l10n:field.cited"
+            },
+            "next": {
+              "label": "@l10n:field.next",
+              "format": "lines"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "authors",
+          "itemsKey": "items",
+          "fields": [
+            "name",
+            "orcid",
+            "id",
+            "url"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "orcid": {
+              "label": "@l10n:field.orcid"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:authors.help"
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "id": "year",
+      "title": "@l10n:input.year"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "input",
+          "id": "since",
+          "title": "@l10n:input.since"
+        },
+        {
+          "type": "input",
+          "id": "until",
+          "title": "@l10n:input.until"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "action": "works",
+      "title": "@l10n:action.works"
+    },
+    {
+      "type": "input",
+      "id": "cursor",
+      "title": "@l10n:input.cursor"
+    },
+    {
+      "type": "button",
+      "action": "cursor",
+      "title": "@l10n:action.cursor"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    },
+    {
+      "type": "result",
+      "action": "works",
+      "itemsKey": "coverage",
+      "fields": [
+        "status",
+        "fetched",
+        "source",
+        "total",
+        "cited",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "fetched": {
+          "label": "@l10n:field.fetched"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "total": {
+          "label": "@l10n:field.total"
+        },
+        "cited": {
+          "label": "@l10n:field.cited"
+        },
+        "next": {
+          "label": "@l10n:field.next",
+          "format": "lines"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "works",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "authors",
+        "published",
+        "journal",
+        "doi",
+        "retracted",
+        "url",
+        "id",
+        "indexed",
+        "updated",
+        "citation",
+        "record"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "authors": {
+          "label": "@l10n:field.authors"
+        },
+        "published": {
+          "label": "@l10n:field.published"
+        },
+        "journal": {
+          "label": "@l10n:field.journal"
+        },
+        "doi": {
+          "label": "@l10n:field.doi"
+        },
+        "retracted": {
+          "label": "@l10n:field.retracted"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "indexed": {
+          "label": "@l10n:field.indexed"
+        },
+        "updated": {
+          "label": "@l10n:field.updated"
+        },
+        "citation": {
+          "label": "@l10n:field.citation",
+          "format": "lines"
+        },
+        "record": {
+          "label": "@l10n:field.record",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "cursor",
+      "itemsKey": "coverage",
+      "fields": [
+        "status",
+        "fetched",
+        "source",
+        "total",
+        "cited",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "fetched": {
+          "label": "@l10n:field.fetched"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "total": {
+          "label": "@l10n:field.total"
+        },
+        "cited": {
+          "label": "@l10n:field.cited"
+        },
+        "next": {
+          "label": "@l10n:field.next",
+          "format": "lines"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "cursor",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "authors",
+        "published",
+        "journal",
+        "doi",
+        "retracted",
+        "url",
+        "id",
+        "indexed",
+        "updated",
+        "citation",
+        "record"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "authors": {
+          "label": "@l10n:field.authors"
+        },
+        "published": {
+          "label": "@l10n:field.published"
+        },
+        "journal": {
+          "label": "@l10n:field.journal"
+        },
+        "doi": {
+          "label": "@l10n:field.doi"
+        },
+        "retracted": {
+          "label": "@l10n:field.retracted"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "indexed": {
+          "label": "@l10n:field.indexed"
+        },
+        "updated": {
+          "label": "@l10n:field.updated"
+        },
+        "citation": {
+          "label": "@l10n:field.citation",
+          "format": "lines"
+        },
+        "record": {
+          "label": "@l10n:field.record",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:review"
+    }
+  ]
+}

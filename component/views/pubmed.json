@@ -1,0 +1,244 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.pubmed.name",
+  "accessibility": "@l10n:view.pubmed.name",
+  "emptyState": "@l10n:pubmed.empty",
+  "errorState": "@l10n:pubmed.error",
+  "state": {
+    "query": "",
+    "offset": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "pmids",
+      "operation": "pmids",
+      "name": "@l10n:pubmed.pmids",
+      "input": {
+        "query": "$state.query",
+        "offset": "$state.offset"
+      }
+    },
+    {
+      "id": "keyedpmids",
+      "operation": "keyedpmids",
+      "name": "@l10n:pubmed.keyedpmids",
+      "input": {
+        "query": "$state.query",
+        "offset": "$state.offset"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:pubmed.binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:view.pubmed.description"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:pubmed.help"
+    },
+    {
+      "type": "search",
+      "id": "query",
+      "title": "@l10n:pubmed.query"
+    },
+    {
+      "type": "input",
+      "id": "offset",
+      "title": "@l10n:pubmed.offset"
+    },
+    {
+      "type": "button",
+      "action": "pmids",
+      "title": "@l10n:pubmed.pmids"
+    },
+    {
+      "type": "button",
+      "action": "keyedpmids",
+      "title": "@l10n:pubmed.keyedpmids"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:pubmed.notice"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:pubmed.states"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:pubmed.compare"
+    },
+    {
+      "type": "result",
+      "action": "pmids",
+      "fields": [
+        "status",
+        "total",
+        "next",
+        "missing",
+        "fetched"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:pubmed.status"
+        },
+        "total": {
+          "label": "@l10n:pubmed.total"
+        },
+        "next": {
+          "label": "@l10n:pubmed.next"
+        },
+        "missing": {
+          "label": "@l10n:pubmed.missing"
+        },
+        "fetched": {
+          "label": "@l10n:pubmed.fetched",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pmids",
+      "itemsKey": "papers",
+      "fields": [
+        "title",
+        "id",
+        "retracted",
+        "authors",
+        "published",
+        "journal",
+        "updated",
+        "url",
+        "article",
+        "citation",
+        "record"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:pubmed.title"
+        },
+        "id": {
+          "label": "@l10n:pubmed.id"
+        },
+        "retracted": {
+          "label": "@l10n:pubmed.retracted"
+        },
+        "authors": {
+          "label": "@l10n:pubmed.authors"
+        },
+        "published": {
+          "label": "@l10n:pubmed.published"
+        },
+        "journal": {
+          "label": "@l10n:pubmed.journal"
+        },
+        "updated": {
+          "label": "@l10n:pubmed.updated"
+        },
+        "url": {
+          "label": "@l10n:pubmed.url"
+        },
+        "article": {
+          "label": "@l10n:pubmed.article"
+        },
+        "citation": {
+          "label": "@l10n:pubmed.citation"
+        },
+        "record": {
+          "label": "@l10n:pubmed.record"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "keyedpmids",
+      "fields": [
+        "status",
+        "total",
+        "next",
+        "missing",
+        "fetched"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:pubmed.status"
+        },
+        "total": {
+          "label": "@l10n:pubmed.total"
+        },
+        "next": {
+          "label": "@l10n:pubmed.next"
+        },
+        "missing": {
+          "label": "@l10n:pubmed.missing"
+        },
+        "fetched": {
+          "label": "@l10n:pubmed.fetched",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "keyedpmids",
+      "itemsKey": "papers",
+      "fields": [
+        "title",
+        "id",
+        "retracted",
+        "authors",
+        "published",
+        "journal",
+        "updated",
+        "url",
+        "article",
+        "citation",
+        "record"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:pubmed.title"
+        },
+        "id": {
+          "label": "@l10n:pubmed.id"
+        },
+        "retracted": {
+          "label": "@l10n:pubmed.retracted"
+        },
+        "authors": {
+          "label": "@l10n:pubmed.authors"
+        },
+        "published": {
+          "label": "@l10n:pubmed.published"
+        },
+        "journal": {
+          "label": "@l10n:pubmed.journal"
+        },
+        "updated": {
+          "label": "@l10n:pubmed.updated"
+        },
+        "url": {
+          "label": "@l10n:pubmed.url"
+        },
+        "article": {
+          "label": "@l10n:pubmed.article"
+        },
+        "citation": {
+          "label": "@l10n:pubmed.citation"
+        },
+        "record": {
+          "label": "@l10n:pubmed.record"
+        }
+      }
+    }
+  ]
+}
