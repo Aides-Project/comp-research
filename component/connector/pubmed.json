@@ -141,9 +141,7 @@
                 "id",
                 "provider",
                 "url",
-                "title",
-                "record",
-                "citation"
+                "title"
               ],
               "additionalProperties": false
             }
@@ -309,9 +307,7 @@
                 "id",
                 "provider",
                 "url",
-                "title",
-                "record",
-                "citation"
+                "title"
               ],
               "additionalProperties": false
             }
