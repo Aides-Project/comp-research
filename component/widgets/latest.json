@@ -69,5 +69,30 @@
       "text": "@l10n:latest.tip"
     }
   ],
-  "target": "openalex"
+  "target": "openalex",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 2 },
+      "large": { "maxRows": 3 }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.latest.sample.kelp.title",
+          "value": "@l10n:widget.latest.sample.kelp.published"
+        },
+        {
+          "title": "@l10n:widget.latest.sample.reefs.title",
+          "value": "@l10n:widget.latest.sample.reefs.published"
+        },
+        {
+          "title": "@l10n:widget.latest.sample.plankton.title",
+          "value": "@l10n:widget.latest.sample.plankton.published"
+        }
+      ]
+    }
+  }
 }

@@ -54,3 +54,31 @@ test('Saved searches belong to one local dataset and use both revision and obser
   assert.equal(remove.version,'$row.version')
   for (const input of [save,edit,remove]) assert.equal(input.revision,'$data.saved.revision')
 })
+
+test('New papers previews distinct titles and dates within the OpenAlex result limit', () => {
+  const widget = load('widgets/latest.json')
+  const {version, variants, sample} = widget.widgetPresentation
+  const latest = connector.operations.find(op => op.id === 'latest')
+  assert.equal(widget.size, 'medium')
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small:{maxRows:1}, medium:{maxRows:2}, large:{maxRows:3}})
+  assert.equal(variants.large.maxRows, latest.output.properties.items.maxItems)
+  assert.equal(sample.rows.length, variants.large.maxRows)
+  assert.deepEqual(widget.actions, [])
+  assert.equal(widget.target, 'openalex')
+  assert.deepEqual(widget.dataSources[0].input, {})
+  for (const lang of ['en', 'zh-Hans']) {
+    const labels = load('locales/'+lang+'.json')
+    for (const field of ['title', 'value']) {
+      const texts = sample.rows.map(row => {
+        assert.match(row[field], /^@l10n:widget\.latest\.sample\./)
+        return labels[row[field].slice('@l10n:'.length)]
+      })
+      assert.equal(new Set(texts).size, sample.rows.length)
+      for (const text of texts) {
+        assert.ok(text.trim())
+        if (field === 'value') assert.match(text, /\d{4}/)
+      }
+    }
+  }
+})

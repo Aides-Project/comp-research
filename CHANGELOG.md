@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Preview New papers offline with example titles and dates in three sizes. Upgrade both endpoints to Aides 0.8.6 or later. No new permissions are required.
+
 ## 1.0.0
 
 ### Added

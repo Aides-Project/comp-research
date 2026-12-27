@@ -18,7 +18,7 @@ Find papers and trace citations with OpenAlex. Check identifiers, publication da
 1. Enable Research in the desired Area and select the sources you want. Start with anonymous OpenAlex or Crossref. Give Research desk an independent dataset to keep searches. To use the Skill, select the intended connector and allow the current local model request.
 2. For an optional keyed search, connect your own key only in Aides Accounts. Select OpenAlex with the local scope `works.read` or, only after operator approval, NCBI with `pubmed.read`. Do not paste keys into searches, forms or Chat. Credentials are never shared between sources.
 3. Choose **Papers**, **DOI** or **Citing papers**. For a name, choose **Look up an author**, verify the person and copy their A identifier into the form. For DOI lookup clear all other filters. Use a year or an inclusive date interval, then select anonymous or keyed search explicitly.
-4. To follow a topic, set **Subscribed topic** on the OpenAlex connector and add **New papers**. Its visible widget sends an anonymous keyword search. Check its last retrieval time before relying on a displayed result. Clear the topic to stop requests. To reuse a saved expression, copy it to the indicated source.
+4. To follow a topic, set **Subscribed topic** on the OpenAlex connector and add **New papers**. The gallery shows fictional titles and dates offline. Choose small for one paper, medium (default) for two, or large for three. Once added and visible on the dashboard, the widget sends an anonymous keyword search. Check its last retrieval time before relying on a displayed result. Clear the topic to stop requests. To reuse a saved expression, copy it to the indicated source.
 5. Copy a citation directly or paste up to eight allowed comparison records into **Compare records**, one complete JSON line each, within 7,500 characters. Review the values and copy the RIS draft to a text file. Author strings stay in notes to avoid guessing surname boundaries. Resolve conflicting fields at the source. A missing retraction flag is inconclusive.
 
 ## Examples
@@ -29,7 +29,7 @@ Find papers and trace citations with OpenAlex. Check identifiers, publication da
 
 ## Requirements
 
-Use Aides 0.8.6 or later with native presentation 4, host service v1 and ecosystemServices v2 on both endpoints. Public availability requires an approved catalog entry. Remote searches require network access.
+Use Aides 0.8.6 or later with native presentation 4, host service v1, ecosystemServices v2 and widgetPresentation v1 on both endpoints. Public availability requires an approved catalog entry. Remote searches require network access.
 
 [OpenAlex authentication](https://help.openalex.org/api/authentication/) describes the shared anonymous allowance, personal keys and optional paid capacity. The keyed cursor uses your own budget. [Crossref public access](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) requires no account. A host can supply its approved project address in AIDES_RESEARCH_CONTACT. This client accepts a restricted set of common ASCII DOI suffixes. Use the provider site if an identifier is unsupported.
 
@@ -45,7 +45,7 @@ Revoke Area grants, unlink the account and rotate keys at [OpenAlex](https://ope
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. For previews set AIDES_DESKTOP to an isolated debug executable.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. For this unreleased source, use a compatible development checkout with plural connector paths and widget presentation v1 until the workflow pin is updated. For previews set AIDES_DESKTOP to an isolated debug executable.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -60,7 +60,7 @@ node "$AIDES_COMPONENT_CLI" verify dist/research-1.0.0.zip dist/research-1.0.0.z
 node "$AIDES_COMPONENT_CLI" preview component widgets/latest.json normal test/fixtures/preview.json en
 ~~~
 
-Repeat previews for every page in English and zh-Hans, including empty, error and denied states. Preview is offline. Verify from the ZIP on an isolated host, exercise revocation and removal and verify dataset retention. Run the AidesServer EcoN03 tests with synthetic requests. Only component/ belongs in the archive. Publication requires separate approval.
+For the offline widget sample, replace the fixture path with `-` and append `--size small`, `--size medium` or `--size large`. Repeat previews for every page in English and zh-Hans, including empty, error and denied states. Preview is offline. Verify from the ZIP on an isolated host, exercise revocation and removal and verify dataset retention. Run the AidesServer EcoN03 tests with synthetic requests. Only component/ belongs in the archive. Publication requires separate approval.
 
 ## Contributing
 
