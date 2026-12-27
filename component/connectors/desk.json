@@ -91,7 +91,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/compare.js",
+        "script": "connectors/scripts/compare.js",
         "reads": []
       }
     },

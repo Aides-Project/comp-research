@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import connector from '../component/connector/pubmed.json' with {type:'json'}
+import connector from '../component/connectors/pubmed.json' with {type:'json'}
 
 test('PubMed separates public reads and explicitly bound reads', () => {
   assert.deepEqual(connector.connections, [{id:'pubmed', origin:'https://eutils.ncbi.nlm.nih.gov'}])

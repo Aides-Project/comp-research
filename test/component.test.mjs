@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs'
 const file = path => readFileSync(new URL('../component/'+path,import.meta.url),'utf8')
 const load = path => JSON.parse(file(path))
 const manifest = load('component.json')
-const connector = load('connector/openalex.json')
+const connector = load('connectors/openalex.json')
 
 test('OpenAlex cursor alone uses a credential. All remote searches are read-only.',()=>{
   assert.equal(manifest.id,'research')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   for(const op of connector.operations) {
     assert.equal(op.execution.profile.id,'openalex')
     assert.deepEqual(op.effects,['read','outbound'])
@@ -39,7 +39,7 @@ test('Skill distinguishes citation direction and coverage and defers writes',()=
 })
 
 test('Saved searches belong to one local dataset and use both revision and observed version',()=>{
-  const {operations,datasets}=load('connector/desk.json')
+  const {operations,datasets}=load('connectors/desk.json')
   assert.deepEqual(datasets[0].collections.map(entry=>entry.id),['queries'])
   for(const op of operations){
     assert.deepEqual(op.availability,['view'])

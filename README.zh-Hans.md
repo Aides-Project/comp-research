@@ -29,7 +29,7 @@
 
 ## 使用条件 {#requirements}
 
-需 Aides 0.8.3 或更新版本，双方支持原生展示 4、service v1 和 ecosystemServices v2。正式上架需通过目录审核。在线查询需联网。[OpenAlex](https://help.openalex.org/api/authentication/) 匿名额度由同一出口共享，游标查询使用个人密钥的额度，增购容量可能产生费用。[Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) 可公开查询。宿主可通过 AIDES_RESEARCH_CONTACT 配置获准的项目维护邮箱。仅支持常见 ASCII 后缀的 DOI，其他格式请到原站核对。
+需 Aides 0.8.6 或更新版本，双方支持原生展示 4、service v1 和 ecosystemServices v2。正式上架需通过目录审核。在线查询需联网。[OpenAlex](https://help.openalex.org/api/authentication/) 匿名额度由同一出口共享，游标查询使用个人密钥的额度，增购容量可能产生费用。[Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) 可公开查询。宿主可通过 AIDES_RESEARCH_CONTACT 配置获准的项目维护邮箱。仅支持常见 ASCII 后缀的 DOI，其他格式请到原站核对。
 
 两种 [PubMed](https://www.ncbi.nlm.nih.gov/books/NBK25497/) 模式均需维护者向 NCBI 登记 AidesResearch 和有效项目邮箱，并在服务器设置 AIDES_PUBMED_CONTACT。未配置时显示 contactRequired 并停止外发。NCBI 不担保准确性或为结果背书。资料仅供学习。摘要和文章可能受作者或出版方版权保护，复用前请查阅 [NCBI 政策与免责声明](https://www.ncbi.nlm.nih.gov/home/about/policies/)。
 

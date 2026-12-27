@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-const main=runInNewContext(readFileSync(new URL('../component/connector/scripts/compare.js',import.meta.url),'utf8')+'\nmain')
+const main=runInNewContext(readFileSync(new URL('../component/connectors/scripts/compare.js',import.meta.url),'utf8')+'\nmain')
 const open={provider:'OpenAlex',id:'W1',title:'An article about marine ecology',doi:'https://doi.org/10.5555/Test',published:'2026-01-05',url:'https://example.invalid/trap'}
 const cr={provider:'Crossref',id:'10.5555/test',doi:' DOI: 10.5555/test ',title:'An article about marine ecology',published:'2026-01-03',retracted:true}
 const pm={provider:'PubMed',id:'12',title:'An article about marine ecology.'}

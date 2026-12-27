@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import connector from '../component/connector/crossref.json' with { type: 'json' }
+import connector from '../component/connectors/crossref.json' with { type: 'json' }
 
 test('Crossref sends one DOI only on the reviewed public read route', () => {
   assert.deepEqual(Object.keys(connector), ['operations'])

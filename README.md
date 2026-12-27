@@ -29,7 +29,7 @@ Find papers and trace citations with OpenAlex. Check identifiers, publication da
 
 ## Requirements
 
-Use Aides 0.8.3 or later with native presentation 4, host service v1 and ecosystemServices v2 on both endpoints. Public availability requires an approved catalog entry. Remote searches require network access.
+Use Aides 0.8.6 or later with native presentation 4, host service v1 and ecosystemServices v2 on both endpoints. Public availability requires an approved catalog entry. Remote searches require network access.
 
 [OpenAlex authentication](https://help.openalex.org/api/authentication/) describes the shared anonymous allowance, personal keys and optional paid capacity. The keyed cursor uses your own budget. [Crossref public access](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) requires no account. A host can supply its approved project address in AIDES_RESEARCH_CONTACT. This client accepts a restricted set of common ASCII DOI suffixes. Use the provider site if an identifier is unsupported.
 
